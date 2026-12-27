@@ -1,0 +1,9 @@
+{
+  "name": "Chatly Hosting",
+  "short_name": "Chatly Host",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e1017",
+  "theme_color": "#11131b",
+  "description": "Панель управления Minecraft-серверами"
+}
