@@ -1,4 +1,4 @@
-const CACHE = "chatly-hosting-v03";
+const CACHE = "chatly-hosting-v04";
 const FILES = ["./", "./index.html", "./style.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", (event) => event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (event) => event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith("chatly-hosting-") && key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim())));
