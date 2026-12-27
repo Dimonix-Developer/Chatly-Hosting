@@ -1,4 +1,10 @@
-// Chatly Hosting 0.1 — Aternos link dashboard only. No account credentials or private API calls.
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-}
+// Chatly Hosting 0.2 — browser-local dashboard prototype. Real server provisioning is not connected.
+const KEY="chatly-hosting-profiles-v2";
+const $=s=>document.querySelector(s);
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return []}}
+function save(items){localStorage.setItem(KEY,JSON.stringify(items))}
+function render(){const items=read();const host=$("#server-list");if(!items.length){host.innerHTML='<div class="empty">Пока серверов нет. Создай первый профиль ниже.</div>';return}host.innerHTML=items.map((s,i)=>'<article class="server-card"><div class="server-top"><div class="server-icon">⛏</div><div><h3>'+escapeHtml(s.name)+'</h3><div class="server-type">'+escapeHtml(s.typeLabel)+' · Minecraft '+escapeHtml(s.version)+'</div></div></div><p style="margin-top:12px">Профиль сохранён в этом браузере. Игровой процесс ещё не подключён.</p><a class="btn primary" href="https://aternos.org/servers/" target="_blank" rel="noopener">Перейти к управлению ↗</a> <button class="btn ghost" data-delete="'+i+'" type="button">Удалить профиль</button></article>').join("");host.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{const a=read();a.splice(Number(b.dataset.delete),1);save(a);render()}))}
+$("#create-form").addEventListener("submit",e=>{e.preventDefault();const name=$("#server-name").value.trim();if(!name)return;const type=$("#server-type").value;const labels={java:"Java Edition",bedrock:"Bedrock Edition",crossplay:"Java + Bedrock"};const items=read();items.push({name,type,typeLabel:labels[type],version:$("#server-version").value,createdAt:new Date().toISOString()});save(items);e.target.reset();render();$("#servers").scrollIntoView({behavior:"smooth"})});
+render();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
