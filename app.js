@@ -9,8 +9,19 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 }[char]));
 function readProfiles() {
   try {
-    const data = JSON.parse(localStorage.getItem(KEY) || "[]");
-    return Array.isArray(data) ? data.filter((item) => item && typeof item.name === "string") : [];
+    let raw = localStorage.getItem(KEY);
+    if (raw === null) {
+      // Keep profiles created by the previous prototype version.
+      raw = localStorage.getItem("chatly-hosting-profiles-v2") || "[]";
+    }
+    const data = JSON.parse(raw);
+    return Array.isArray(data) ? data.filter((item) => item && typeof item.name === "string").map((item) => ({
+      id: String(item.id || (crypto.randomUUID ? crypto.randomUUID() : Date.now() + Math.random())),
+      name: item.name.slice(0, 32),
+      type: ["java", "bedrock", "crossplay"].includes(item.type) ? item.type : "java",
+      version: String(item.version || "Последняя доступная"),
+      createdAt: item.createdAt || new Date().toISOString()
+    })) : [];
   } catch { return []; }
 }
 function writeProfiles(items) {
