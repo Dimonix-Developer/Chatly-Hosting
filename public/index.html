@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11131b">
+  <meta name="description" content="Chatly Hosting — панель управления Minecraft-серверами">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <title>Chatly Hosting</title>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">C</span><span>Chatly <b>Hosting</b></span></a>
+      <div class="nav-label">ПАНЕЛЬ</div>
+      <a class="nav active" href="#overview">▦ <span>Обзор</span></a>
+      <a class="nav" href="#servers">▣ <span>Мои серверы</span></a>
+      <a class="nav" href="#create">＋ <span>Создать сервер</span></a>
+      <div class="sidebar-bottom">
+        <div class="node-state"><span class="dot"></span><span><b>Server Node</b><small>Пока не подключён</small></span></div>
+        <small class="version">Chatly Hosting · MVP 0.1</small>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">C</span> Chatly Hosting</div>
+        <span class="crumb">Панель управления <span>/</span> Обзор</span>
+        <div class="avatar">CH</div>
+      </header>
+      <section id="overview" class="hero">
+        <div>
+          <div class="eyebrow">MINECRAFT SERVER PLATFORM</div>
+          <h1>Твой мир.<br><em>Твои правила.</em></h1>
+          <p>Создавай профили Minecraft-серверов и управляй ими из одной панели.</p>
+          <a class="primary-btn" href="#create">＋ Создать сервер</a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="cube"><i></i><b></b><span></span></div><div class="orbit"></div></div>
+      </section>
+      <section class="notice"><span class="notice-icon">ⓘ</span><div><b>Первый этап — панель и API</b><p>Сейчас можно создавать профили серверов. Реальный запуск Minecraft подключим следующим этапом через изолированные серверные узлы.</p></div></section>
+      <section class="section-head" id="servers"><div><div class="eyebrow">WORKSPACE</div><h2>Мои серверы</h2></div><span class="count" id="server-count">0 профилей</span></section>
+      <div id="server-list" class="server-list"><div class="empty"><div class="empty-icon">▣</div><b>Пока нет серверов</b><p>Создай первый профиль Java, Bedrock или Crossplay.</p></div></div>
+      <section class="create-section" id="create">
+        <div class="section-head"><div><div class="eyebrow">QUICK START</div><h2>Создать сервер</h2></div></div>
+        <form id="create-form" class="form-card">
+          <label>Название сервера<input id="server-name" maxlength="24" placeholder="Например, NewWorld" required></label>
+          <label>Тип сервера<select id="edition"><option value="crossplay">Java + Bedrock (Crossplay)</option><option value="java">Java Edition</option><option value="bedrock">Bedrock Edition</option></select></label>
+          <label>Версия Minecraft<select id="version"><option value="latest">Последняя доступная</option><option value="1.21.11">Java 1.21.11</option><option value="1.21.x">Bedrock / совместимая 1.21.x</option><option value="custom">Выбрать позже</option></select></label>
+          <button class="primary-btn submit" type="submit">Создать профиль сервера <span>→</span></button>
+          <div id="form-message" class="form-message" role="status"></div>
+        </form>
+      </section>
+      <footer>Chatly Hosting <span>•</span> Первый этап разработки</footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
