@@ -1,8 +1,63 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101426"><meta name="description" content="Chatly Hosting — панель управления Minecraft-серверами"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>Chatly Hosting</title></head>
-<body><header class="topbar"><a class="brand" href="#"><span class="logo">◆</span> Chatly Hosting</a><nav><a href="#servers">Серверы</a><a href="#create">Создать</a><a href="#features">Возможности</a></nav><a class="avatar" href="#account" aria-label="Аккаунт">D</a></header>
-<main><section class="hero"><div><div class="eyebrow">MINECRAFT CONTROL CENTER</div><h1>Твой мир.<br><span>Твои правила.</span></h1><p>Единая панель для организации серверов Minecraft Java, Bedrock и Crossplay.</p><div class="actions"><a class="btn primary" href="#create">＋ Создать сервер</a><a class="btn ghost" href="#servers">Мои серверы</a></div></div><div class="hero-art"><div class="cube">⛏</div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="float-tag">JAVA + BEDROCK</span></div></section>
-<section id="servers" class="section"><div class="heading"><div><div class="eyebrow">WORKSPACE</div><h2>Мои серверы</h2></div><span class="tag">Локальный список</span></div><div id="server-list" class="server-list"></div></section>
-<section id="create" class="section"><div class="heading"><div><div class="eyebrow">NEW INSTANCE</div><h2>Создать сервер</h2></div></div><form id="create-form" class="create-card"><label>Название сервера<input id="server-name" maxlength="32" placeholder="Например, New World" required></label><label>Тип сервера<select id="server-type"><option value="java">Java Edition</option><option value="bedrock">Bedrock Edition</option><option value="crossplay">Java + Bedrock (Crossplay)</option></select></label><label>Версия Minecraft<select id="server-version"><option>Последняя доступная</option><option>1.21.x</option><option>1.20.x</option><option>1.19.x</option></select></label><button class="btn primary" type="submit">Добавить в панель</button><p class="form-note">Создание здесь добавляет карточку в панель. Фактическое выделение ресурсов и запуск игрового сервера требуют подключения серверного узла.</p></form></section>
-<section id="features" class="section"><div class="heading"><div><div class="eyebrow">CONTROL TOOLS</div><h2>Всё под рукой</h2></div></div><div class="feature-grid"><article><b>☕</b><h3>Java Edition</h3><p>Paper, Purpur, Fabric и Vanilla — выбор ядра подготовлен для будущего подключения узла.</p></article><article><b>📱</b><h3>Bedrock Edition</h3><p>Отдельный профиль для Bedrock-серверов и мобильных игроков.</p></article><article><b>🌐</b><h3>Crossplay</h3><p>Geyser и Floodgate для совместной игры Java и Bedrock.</p></article><article><b>⌘</b><h3>Консоль</h3><p>Место для будущей консоли команд и просмотра журналов.</p></article><article><b>▤</b><h3>Файлы и плагины</h3><p>Планируемый файловый менеджер, плагины и конфигурации.</p></article><article><b>◷</b><h3>Резервные копии</h3><p>Планируемое создание и восстановление резервных копий миров.</p></article></div></section>
-<section id="account" class="provider-note"><strong>Инфраструктура и статус</strong><p>Chatly Hosting — независимая панель. На текущем этапе запуск и управление игровыми серверами выполняются через Aternos; карточки и настройки, созданные здесь, хранятся только в этом браузере. Автоматический запуск, мониторинг, аккаунты и реальные серверные ресурсы ещё не подключены. Не вводи пароль Aternos в Chatly Hosting.</p><a href="https://aternos.org/servers/" target="_blank" rel="noopener">Открыть Aternos для управления серверами ↗</a></section></main><footer>© Chatly Hosting · Prototype 0.2 · Независимый проект, не связанный с Aternos</footer><script src="app.js"></script></body></html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101426"><meta name="description" content="Chatly Hosting — панель организации Minecraft-серверов">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+  <title>Chatly Hosting</title>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="logo">◆</span> Chatly Hosting</a>
+  <nav><a href="#servers">Серверы</a><a href="#create">Создать</a><a href="#features">Возможности</a></nav>
+  <button id="install-app" class="install-btn" hidden>Установить приложение</button>
+  <a class="avatar" href="#account" aria-label="Информация об аккаунте">D</a>
+</header>
+<main>
+<section class="hero">
+  <div><div class="eyebrow">MINECRAFT CONTROL CENTER</div><h1>Твой мир.<br><span>Твои правила.</span></h1>
+    <p>Единая панель для организации серверов Minecraft Java, Bedrock и Crossplay.</p>
+    <div class="actions"><a class="btn primary" href="#create">＋ Создать сервер</a><a class="btn ghost" href="#servers">Мои серверы</a></div>
+    <div class="hero-foot"><span class="live-dot"></span> Панель работает локально · Игровой узел не подключён</div>
+  </div>
+  <div class="hero-art"><div class="cube">⛏</div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="float-tag">JAVA + BEDROCK</span></div>
+</section>
+<section class="stats">
+  <article><span>Всего профилей</span><strong id="stat-total">0</strong></article>
+  <article><span>Java Edition</span><strong id="stat-java">0</strong></article>
+  <article><span>Bedrock</span><strong id="stat-bedrock">0</strong></article>
+  <article><span>Crossplay</span><strong id="stat-crossplay">0</strong></article>
+</section>
+<section id="servers" class="section">
+  <div class="heading"><div><div class="eyebrow">WORKSPACE</div><h2>Мои серверы</h2></div><div class="toolbar"><input id="server-search" class="search" type="search" placeholder="Поиск серверов…" aria-label="Поиск серверов"><select id="server-filter" aria-label="Фильтр по типу"><option value="all">Все типы</option><option value="java">Java</option><option value="bedrock">Bedrock</option><option value="crossplay">Crossplay</option></select></div></div>
+  <div id="server-list" class="server-list"></div>
+  <div class="data-tools"><button id="export-data" class="btn ghost" type="button">Экспорт списка</button><label class="btn ghost import-label">Импорт списка<input id="import-data" type="file" accept="application/json,.json" hidden></label><span id="data-message" role="status"></span></div>
+</section>
+<section id="create" class="section">
+  <div class="heading"><div><div class="eyebrow">NEW INSTANCE</div><h2 id="form-title">Создать профиль сервера</h2></div></div>
+  <form id="create-form" class="create-card">
+    <label>Название сервера<input id="server-name" maxlength="32" placeholder="Например, New World" required></label>
+    <label>Тип сервера<select id="server-type"><option value="java">Java Edition</option><option value="bedrock">Bedrock Edition</option><option value="crossplay">Java + Bedrock (Crossplay)</option></select></label>
+    <label>Версия Minecraft<select id="server-version"><option>Последняя доступная</option><option>1.21.x</option><option>1.20.x</option><option>1.19.x</option></select></label>
+    <div class="form-actions"><button id="save-profile" class="btn primary" type="submit">Добавить профиль</button><button id="cancel-edit" class="btn ghost" type="button" hidden>Отмена</button></div>
+    <p class="form-note">Это профиль в панели, а не запущенный сервер. Для реального запуска нужен подключённый игровой узел с ресурсами и безопасным API.</p>
+  </form>
+</section>
+<section id="features" class="section"><div class="heading"><div><div class="eyebrow">CONTROL TOOLS</div><h2>План панели</h2></div></div>
+  <div class="feature-grid">
+    <article><b>☕</b><h3>Java Edition</h3><p>Профили Vanilla, Paper, Purpur и Fabric. Подключение ядер появится после серверного узла.</p></article>
+    <article><b>📱</b><h3>Bedrock Edition</h3><p>Отдельные настройки Bedrock и UDP-порт для мобильных игроков.</p></article>
+    <article><b>🌐</b><h3>Crossplay</h3><p>Совместная игра Java и Bedrock через Geyser и Floodgate.</p></article>
+    <article><b>⌘</b><h3>Консоль</h3><p>Будущая безопасная консоль команд и просмотр журналов.</p></article>
+    <article><b>▤</b><h3>Файлы и плагины</h3><p>Файловый менеджер, конфигурации и управление плагинами.</p></article>
+    <article><b>◷</b><h3>Резервные копии</h3><p>Резервирование миров и восстановление сохранений.</p></article>
+  </div>
+</section>
+<section id="account" class="provider-note"><strong>Инфраструктура и честный статус</strong>
+  <p>Chatly Hosting — независимый проект. Сейчас панель хранит профили в этом браузере и не запускает игровые серверы. Для ручного управления текущей инфраструктурой можно открыть Aternos. У Chatly Hosting нет прямого API-доступа к Aternos; не вводи здесь пароль от Aternos.</p>
+  <a href="https://aternos.org/servers/" target="_blank" rel="noopener noreferrer">Открыть Aternos ↗</a>
+</section>
+</main>
+<footer>© Chatly Hosting · Prototype 0.3 · Независимый проект, не связанный с Aternos</footer>
+<script src="app.js"></script>
+</body></html>
