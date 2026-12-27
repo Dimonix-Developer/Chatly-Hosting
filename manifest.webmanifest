@@ -2,9 +2,18 @@
   "name": "Chatly Hosting",
   "short_name": "Chatly Host",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#0b1020",
-  "theme_color": "#111827",
-  "description": "Панель управления Minecraft-серверами",
-  "icons": []
+  "theme_color": "#101426",
+  "description": "Панель организации Minecraft-серверов",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
