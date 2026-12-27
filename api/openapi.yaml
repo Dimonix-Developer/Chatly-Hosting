@@ -1,0 +1,209 @@
+openapi: 3.1.0
+info:
+  title: Chatly Hosting API
+  version: 0.1.0
+  description: Draft contract only. No live backend is connected yet.
+servers:
+  - url: https://api.example.invalid
+    description: Placeholder; replace after backend deployment.
+security:
+  - sessionCookie: []
+paths:
+  /health:
+    get:
+      security: []
+      summary: API health
+      responses:
+        "200":
+          description: API process is responding
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    enum: [ok]
+  /v1/me:
+    get:
+      summary: Current account
+      responses:
+        "200":
+          description: Authenticated account
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/servers:
+    get:
+      summary: List servers owned by current account
+      responses:
+        "200":
+          description: Server list
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Server"
+    post:
+      summary: Request a server to be provisioned
+      description: Creates a pending request only after quota and node capacity checks.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, edition, version]
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 32
+                edition:
+                  type: string
+                  enum: [java, bedrock, crossplay]
+                version:
+                  type: string
+                  maxLength: 32
+      responses:
+        "202":
+          description: Provisioning request accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Server"
+        "400":
+          description: Invalid request
+        "409":
+          description: Quota or node capacity unavailable
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/servers/{serverId}:
+    parameters:
+      - $ref: "#/components/parameters/serverId"
+    get:
+      summary: Get server details and actual status
+      responses:
+        "200":
+          description: Server details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Server"
+        "404":
+          description: Server not found or not owned by current account
+  /v1/servers/{serverId}/actions:
+    parameters:
+      - $ref: "#/components/parameters/serverId"
+    post:
+      summary: Request a supported server action
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action:
+                  type: string
+                  enum: [start, stop, restart, backup]
+      responses:
+        "202":
+          description: Action queued
+        "400":
+          description: Unsupported action
+        "404":
+          description: Server not found or not owned by current account
+  /v1/servers/{serverId}/logs:
+    parameters:
+      - $ref: "#/components/parameters/serverId"
+    get:
+      summary: Read recent server logs
+      parameters:
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 100
+      responses:
+        "200":
+          description: Log page
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [lines]
+                properties:
+                  lines:
+                    type: array
+                    items:
+                      type: string
+                  nextCursor:
+                    type: [string, "null"]
+        "404":
+          description: Server not found or not owned by current account
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-chatly_session
+  parameters:
+    serverId:
+      name: serverId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  responses:
+    Unauthorized:
+      description: Authentication required
+  schemas:
+    User:
+      type: object
+      required: [id, username]
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+    Server:
+      type: object
+      required: [id, name, edition, version, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          maxLength: 32
+        edition:
+          type: string
+          enum: [java, bedrock, crossplay]
+        version:
+          type: string
+        status:
+          type: string
+          enum: [pending, provisioning, starting, online, stopping, offline, error]
+        address:
+          type: [string, "null"]
+        port:
+          type: [integer, "null"]
